@@ -1,0 +1,20 @@
+name: Echo Action
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: 'Text to echo'
+        required: true
+        default: 'Hello, World!'
+        type: string
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Run make echo
+        run: make echo ${{ github.event.inputs.text }}
